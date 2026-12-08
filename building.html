@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 · Building it · Deskhand build portfolio</title>
+<meta name="description" content="How I built Deskhand, a TaskRabbit-style marketplace for small coding tasks, with AI: who it's for, who did what, whether anyone would pay, and what I'd change.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="index.html"><span class="logo">&gt;_</span>Deskhand build portfolio</a>
+<nav aria-label="Sections"><ul><li><a href="index.html">Overview</a></li><li><a href="who.html">1 · Who it's for</a></li><li><a href="building.html" aria-current="page">2 · Building it</a></li><li><a href="market.html">3 · Would they pay?</a></li><li><a href="reflection.html">4 · Doing it differently</a></li></ul></nav>
+</div></header>
+<main>
+
+<p class="eyebrow">Question 2</p>
+<h1>Building it: my role and AI's role</h1>
+<p class="lead">Straight answer first: I did not write the code. Claude, an AI model, generated all of it, along with the research, the plan and the prototype. My role was product owner and tester: I set the direction, made the product decisions that changed what got built, ran it on my own machines, and reported what broke.</p>
+
+<h2 id="roles">Who did what</h2>
+<div class="table-wrap"><table>
+<tr><th>Part of the work</th><th>Who</th><th>Notes</th></tr>
+<tr><td>The idea (TaskRabbit for office work)</td><td><span class="tag me">Me</span></td><td>My first prompt.</td></tr>
+<tr><td>Narrowing it to developers</td><td><span class="tag me">Me</span></td><td>The AI first picked "finance, spreadsheets, decks and admin" itself. I stopped it and chose developers.</td></tr>
+<tr><td>The core flow: hourly rates, a recommended person, the client chooses</td><td><span class="tag me">Me</span></td><td>My redesign on 24 Nov (<a href="#pivot">below</a>).</td></tr>
+<tr><td>Competitor research</td><td><span class="tag ai">AI</span></td><td>Web searches and a summary of TaskRabbit, Codementor, Upwork and Malt.</td></tr>
+<tr><td>Product plan document and clickable prototype</td><td><span class="tag ai">AI</span></td><td>Written and designed by the AI.</td></tr>
+<tr><td>All code: server, website, iPhone/Android app (~4,400 lines)</td><td><span class="tag ai">AI</span></td><td>Next.js website and server, Expo app, database, recommendation scoring.</td></tr>
+<tr><td>Automated tests</td><td><span class="tag ai">AI</span></td><td>Written and run by the AI in its own cloud workspace.</td></tr>
+<tr><td>Running it on my own Mac and iPhone</td><td><span class="tag me">Me</span></td><td>Setup, settings files, starting both apps.</td></tr>
+<tr><td>Finding bugs in real use</td><td><span class="tag me">Me</span></td><td>4 problems, each reported with a screenshot.</td></tr>
+<tr><td>Fixing those bugs</td><td><span class="tag both">Both</span></td><td>The AI diagnosed and changed the code; I ran the commands it gave me.</td></tr>
+</table></div>
+<div class="todo">Check this table is true for you and edit anything that isn't. If you changed any code or text yourself, add it.</div>
+
+<h2 id="conversations">Evidence: the AI conversations</h2>
+<p class="prose">Excerpts, lightly trimmed. My messages are quoted exactly as I typed them, typos included. The AI's replies are summarised.</p>
+
+<div class="chat">
+  <div class="when">Conversation 1 · 17 November · starting out</div>
+  <div class="msg me"><span class="who">Me</span>i wanna create an app, one like task rabbit but for white collar workers</div>
+  <div class="msg ai"><span class="who">AI</span>Laid out what makes TaskRabbit work (small, local, easy to describe, priced by the hour) and why office work is harder. Asked what to build first: a clickable prototype, a product plan, or the actual code.</div>
+  <div class="msg me"><span class="who">Me</span>do all please</div>
+  <div class="msg ai"><span class="who">AI</span>Started all three. Because I hadn't named a niche, it chose one itself: "fast, fixed-price tasks done by vetted professionals for startups and small businesses, starting with finance, spreadsheets, decks and admin", with a placeholder name, "Deskhand".</div>
+  <div class="msg me"><span class="who">Me</span>no</div>
+  <div class="msg ai"><span class="who">AI</span>Stopped, and asked whether I objected to the niche, the name, or doing all three at once.</div>
+  <div class="msg me"><span class="who">Me</span>for the niche could you do developers/ coders</div>
+  <p class="note">What this shows: when I was vague, the AI filled the gaps with its own assumptions and kept going. A one-word "no" was enough to stop it, but I had to notice.</p>
+</div>
+
+<div class="chat">
+  <div class="when">Conversation 2 · 24 November · the redesign</div>
+  <div class="msg me"><span class="who">Me</span>ok can you also create an app for it now</div>
+  <div class="msg ai"><span class="who">AI</span>Read "an app" as a phone app, since the website already existed, and started building with Expo (React Native).</div>
+  <div class="msg me"><span class="who">Me</span>Also then edit it to be like "Create something where the developers are already on the app with a set hourly rate, which shows what they can do with reviews and stuff. After that the user input for the task can be the way the beginning of the prototype is with them entering exactly what they need and instead of a "match", we could have that as our top recommended person for the task but can show the others who are eligible to complete the task so the person can finally make a decision on their own about who they want." and tell me if anything like this exists and what</div>
+  <div class="msg ai"><span class="who">AI</span>Researched similar products, then changed the server, website and new app to the "recommended plus others, client chooses" model. Flagged one judgement call back to me: with its scoring, a brand-new developer with no reviews could be the top pick.</div>
+  <p class="note">This was the most important product decision in the project, and it was mine.</p>
+</div>
+
+<div class="chat">
+  <div class="when">Conversation 3 · 8 December · running it myself</div>
+  <div class="msg me"><span class="who">Me</span>how do i open the .env folder</div>
+  <div class="msg ai"><span class="who">AI</span>Explained it's a hidden file, not a folder, and gave a one-line command to open it.</div>
+  <div class="msg me"><span class="who">Me</span>[screenshot of a red error page] this error came when i went to login in</div>
+  <div class="msg ai"><span class="who">AI</span>Reinstalled from my zip file in its own workspace and couldn't reproduce the error, so it concluded the problem was a corrupted cache on my Mac and gave me commands to clear it.</div>
+  <div class="msg me"><span class="who">Me</span>in the website when i open it and login for developers after loging in it takes me to the same page as people who are hiring</div>
+  <div class="msg ai"><span class="who">AI</span>Reproduced it with an automated test and found two causes (see <a href="#fixes">fix 8</a>).</div>
+  <p class="note">The AI's tests had all passed, but in its own cloud setup rather than on my Mac and iPhone. Real use found problems the tests didn't.</p>
+</div>
+
+<h2 id="pivot">Evidence: the redesign, before and after</h2>
+<div class="prose"><p>Version 1, built by the AI on 17 November, used a job feed: developers browsed open tasks and claimed one. In version 2, my redesign, the client chooses: every developer has a public rate and reviews, and the client sees a recommended person plus every other eligible developer.</p></div>
+<div class="pair">
+  <figure><div class="shot"><img src="assets/img/v1-dev-feed.jpg" alt="Version 1 website: a developer task feed with tasks to claim" loading="lazy"></div><figcaption><strong>Before (v1):</strong> a developer's task feed. Developers chose the work.</figcaption></figure>
+  <figure><div class="shot"><img src="assets/img/v2-web-choose.jpg" alt="Version 2 website: the client chooses a developer, with a recommended card and others listed" loading="lazy"></div><figcaption><strong>After (v2):</strong> the client chooses, with the reasons for the recommendation spelled out.</figcaption></figure>
+</div>
+<div class="diff"><div class="code before"><div class="label">Before: developer claims the task (src/lib/tasks.ts)</div><pre><code>case "claim": {
+  if (actor.role !== "DEVELOPER") return fail("Only developers can claim tasks.");
+  if (task.status !== "OPEN") return fail("This task has already been claimed.");
+  if (actor.id === task.clientId) return fail("You can't claim your own task.");
+  if (!stacksOverlap(actor.stacks, task.stacks)) return fail("You need a badge in at least one of this task's stacks.");
+  return { ok: true, patch: { status: "CLAIMED", developerId: actor.id, claimedAt: now },
+           payment: null, note: "claimed the task" };
+}</code></pre></div><div class="code after"><div class="label">After: client hires a developer (src/lib/tasks.ts)</div><pre><code>case "hire": {
+  if (!isClient) return fail("Only the client can hire for this task.");
+  if (task.status !== "OPEN") return fail("Someone is already hired for this task.");
+  if (!isEligible(action.developer, task.stacks, task.clientId))
+    return fail("That developer isn't available for this task's stack.");
+  const priceCents = action.developer.hourlyRateCents * task.estimatedHours;
+  return {
+    ok: true,
+    patch: { status: "OFFERED", developerId: action.developer.id,
+             hourlyRateCents: action.developer.hourlyRateCents, priceCents, offeredAt: now },
+    payment: { kind: "hold", priceCents },
+    note: "hired a developer; escrow funded",
+  };
+}
+// ...plus new "accept" and "decline" cases for the developer</code></pre></div></div>
+<p class="small">Knock-on changes: new database columns (hourly rate, bio, estimated hours, budget), a recommendation scorer, developer profile pages, accept/decline, and a rebuilt task screen on both website and app.</p>
+
+<h2 id="decisions">Evidence: decisions and why</h2>
+<div class="table-wrap"><table>
+<tr><th>Decision</th><th>Made by</th><th>Why</th></tr>
+<tr><td>Focus on developers as the workers</td><td><span class="tag me">Me</span></td><td>[YOUR REASON]</td></tr>
+<tr><td>Clients choose from a recommendation plus all eligible developers, with hourly rates and reviews</td><td><span class="tag me">Me</span></td><td>[YOUR REASON, e.g. people trust a choice they made themselves more than an automatic match]</td></tr>
+<tr><td>Work is delivered as a pull request; payment is held until it's approved; 2 rounds of changes; auto-approve after 72 hours</td><td><span class="tag ai">AI</span>, I kept it</td><td>"Done" is something you can check, and neither side can walk off with the money.</td></tr>
+<tr><td>Recommendation scoring: stack fit 40, rating 30, track record 15, price 15</td><td><span class="tag ai">AI</span></td><td>Stack fit matters most for coding work. Not yet tested with real users.</td></tr>
+<tr><td>Fees: 10% from the client plus 10% from the developer</td><td><span class="tag ai">AI</span>, <span class="tag open">open</span></td><td>A starting assumption. TaskRabbit-style (developer keeps their full rate) is the alternative.</td></tr>
+<tr><td>Technology: Next.js + TypeScript for the website and server, Expo for the phone app</td><td><span class="tag ai">AI</span></td><td>One language across everything; the app runs on iPhone and Android from one codebase.</td></tr>
+<tr><td>Database library switched from Prisma to Drizzle</td><td><span class="tag ai">AI</span></td><td>Prisma's engine download was blocked in the AI's own workspace, so it couldn't test it there. A choice driven by the AI's tooling, not my needs (<a href="#fix-prisma">fix 1</a>).</td></tr>
+</table></div>
+
+<h2 id="fixes">Evidence: what needed fixing</h2>
+<p class="prose">Fixes 1 to 5 were caught by the AI's own testing before I saw anything. Fixes 6 to 9 were found by me running it for real.</p>
+
+<div class="fix" id="fix-prisma">
+<h3>1. The database library wouldn't install in the AI's workspace</h3>
+<dl><dt>Found by</dt><dd><span class="tag ai">AI</span> during its first setup</dd>
+<dt>Cause</dt><dd>Prisma downloads a separate engine from its own servers, and the AI's cloud workspace blocks that site.</dd>
+<dt>Fix</dt><dd>The AI rewrote the data layer with Drizzle, which installs entirely from npm, and updated the plan document to match.</dd></dl>
+<div class="diff"><div class="code before"><div class="label">Before</div><pre><code>// prisma/schema.prisma
+model Task {
+  id          String   @id @default(cuid())
+  title       String
+  priceCents  Int
+  status      String   @default("OPEN")
+  clientId    String
+  client      User     @relation("ClientTasks", fields: [clientId], references: [id])
+  ...
+}</code></pre></div><div class="code after"><div class="label">After</div><pre><code>// src/db/schema.ts (Drizzle ORM)
+export const tasks = sqliteTable("tasks", {
+  id: id(),
+  title: text("title").notNull(),
+  estimatedHours: integer("estimated_hours").notNull().default(2),
+  priceCents: integer("price_cents").notNull().default(0),
+  status: text("status").notNull().default("OPEN"),
+  clientId: text("client_id").notNull().references(() =&gt; users.id),
+  ...
+});</code></pre></div></div>
+</div>
+
+<div class="fix">
+<h3>2. The website wouldn't build: Tailwind CSS v4 rejected custom button styles</h3>
+<dl><dt>Found by</dt><dd><span class="tag ai">AI</span>, the first production build failed</dd>
+<dt>Cause</dt><dd>In Tailwind v4, one custom class can only reuse another if it's declared as a utility.</dd>
+<dt>Fix</dt><dd>Declared the shared styles with <code>@utility</code>.</dd></dl>
+<div class="diff"><div class="code before"><div class="label">Before</div><pre><code>/* globals.css */
+.btn {
+  @apply inline-flex min-h-11 items-center justify-center rounded-xl px-4 ...;
+}
+.btn-primary {
+  @apply btn bg-accent text-white hover:bg-accent-dark;  /* build fails here */
+}</code></pre></div><div class="code after"><div class="label">After</div><pre><code>/* globals.css */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center rounded-xl px-4 ...;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-white hover:bg-accent-dark;
+}</code></pre></div></div>
+</div>
+
+<div class="fix">
+<h3>3. Opening a task straight from a link signed you out</h3>
+<dl><dt>Found by</dt><dd><span class="tag ai">AI</span>, an automated phone-size test reloaded a task page and got "Sign in again."</dd>
+<dt>Cause</dt><dd>The task screen asked the server for data before the app had loaded the saved sign-in from the phone's secure storage. This would also break opening a task from a notification.</dd>
+<dt>Fix</dt><dd>Every request now waits until the saved sign-in has been read.</dd></dl>
+<div class="diff"><div class="code before"><div class="label">Before</div><pre><code>// src/lib/api.ts (mobile app)
+let authToken: string | null = null;
+
+export function configureApi(opts: { token: string | null }) {
+  authToken = opts.token;
+}
+
+async function request&lt;T&gt;(path: string, init = {}): Promise&lt;T&gt; {
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}/api/v1${path}`, { ... });</code></pre></div><div class="code after"><div class="label">After</div><pre><code>// src/lib/api.ts (mobile app)
+let authToken: string | null = null;
+
+// Requests wait until the saved sign-in has been read from storage, so a screen
+// opened straight from a link or notification doesn't fire before the token is restored.
+let markReady: () =&gt; void = () =&gt; undefined;
+const ready = new Promise&lt;void&gt;((resolve) =&gt; (markReady = resolve));
+
+export function configureApi(opts: { token: string | null }) {
+  authToken = opts.token;
+  markReady();
+}
+
+async function request&lt;T&gt;(path: string, init = {}): Promise&lt;T&gt; {
+  await ready;
+  let res: Response;</code></pre></div></div>
+</div>
+
+<div class="fix">
+<h3>4. Saving your profile from a link went nowhere</h3>
+<dl><dt>Found by</dt><dd><span class="tag ai">AI</span>, the same test, after saving the profile page</dd>
+<dt>Cause</dt><dd>After saving, the app went "back", but there was no previous screen to go back to.</dd>
+<dt>Fix</dt><dd>Go back if there's somewhere to go; otherwise go to the home screen. The same fix was applied to hiring from a profile.</dd></dl>
+<div class="diff"><div class="code before"><div class="label">Before</div><pre><code>// src/app/profile.tsx
+const { user: updated } = await api.updateProfile({ ... });
+setUser(updated);
+router.back();</code></pre></div><div class="code after"><div class="label">After</div><pre><code>// src/app/profile.tsx
+const { user: updated } = await api.updateProfile({ ... });
+setUser(updated);
+if (router.canGoBack()) router.back();
+else router.replace("/home");</code></pre></div></div>
+</div>
+
+<div class="fix">
+<h3>5. Two cases where the AI was wrong</h3>
+<dl><dt>Found by</dt><dd><span class="tag ai">AI</span>, while testing</dd>
+<dt>a) A wrong test</dt><dd>A test expected Sam Okafor (Python/Django) not to be offered for a Next.js + Stripe + Postgres task. He was offered, correctly, because he knows Postgres. The app was right and the test was wrong, so the test was changed.</dd>
+<dt>b) An unfair recommendation</dt><dd>For a React + Node task, the top pick was a brand-new developer with no reviews, because he was the only one covering both. The AI lowered the starting rating it assumes for new developers and made the card say plainly that they have no reviews yet. It flagged this to me as a judgement call.</dd></dl>
+<div class="diff"><div class="code before"><div class="label">Before: wrong assumption in the test</div><pre><code># e2e/mobile.py
+expect(client.get_by_text("Sam Okafor")).to_have_count(0)  # Python/Django dev isn't eligible</code></pre></div><div class="code after"><div class="label">After</div><pre><code># e2e/mobile.py
+expect(client.get_by_text("Aisha Bello")).to_have_count(0)  # no overlap with Next.js/Stripe/Postgres</code></pre></div></div>
+<div class="diff"><div class="code before"><div class="label">Before: recommendation scoring</div><pre><code>const bayes = ((d.avgRating ?? 0) * d.reviewCount + 4.5 * 3) / (d.reviewCount + 3);
+...
+if (d.reviewCount &gt; 0 &amp;&amp; d.avgRating != null)
+  reasons.push(`Rated ${d.avgRating.toFixed(1)} from ${d.reviewCount} reviews`);</code></pre></div><div class="code after"><div class="label">After</div><pre><code>const bayes = ((d.avgRating ?? 0) * d.reviewCount + 4.2 * 3) / (d.reviewCount + 3);
+...
+if (d.reviewCount &gt; 0 &amp;&amp; d.avgRating != null)
+  reasons.push(`Rated ${d.avgRating.toFixed(1)} from ${d.reviewCount} reviews`);
+else reasons.push("New on Deskhand: passed the trial task, no client reviews yet");</code></pre></div></div>
+</div>
+
+<div class="fix">
+<h3>6. Error on the login page when I ran the website myself</h3>
+<dl><dt>Found by</dt><dd><span class="tag me">Me</span>, the first time I ran it on my Mac</dd>
+<dt>Cause</dt><dd>The AI couldn't reproduce it, even after a clean install from my zip. Its diagnosis: Next.js's build cache on my Mac had got out of step with the code. Its tests had only run the production version, not the development mode I was using.</dd>
+<dt>Fix</dt><dd>Delete the cache, and switch development mode to Turbopack, the newer engine the error screen itself suggested.</dd></dl>
+<figure><div class="shot"><img src="assets/img/err-webpack.jpg" alt="Next.js error overlay: Runtime TypeError __webpack_require__.n is not a function, in LoginForm.tsx" loading="lazy"></div><figcaption>My screenshot of the error.</figcaption></figure>
+<div class="diff"><div class="code before"><div class="label">Before</div><pre><code>// package.json
+"scripts": {
+  "dev": "next dev",</code></pre></div><div class="code after"><div class="label">After</div><pre><code>// package.json
+"scripts": {
+  "dev": "next dev --turbopack",</code></pre></div></div>
+</div>
+
+<div class="fix">
+<h3>7. A second error: two copies of the website running at once</h3>
+<dl><dt>Found by</dt><dd><span class="tag me">Me</span></dd>
+<dt>Cause</dt><dd>The old copy from fix 6 was still running in another Terminal window, and both were writing to the same cache folder. My mistake, not a code bug.</dd>
+<dt>Fix</dt><dd>Stop every copy, delete the cache, start exactly one. No code change.</dd></dl>
+<figure><div class="shot"><img src="assets/img/err-turbopack.jpg" alt="Next.js error: Cannot find module ../chunks/ssr/[turbopack]_runtime.js" loading="lazy"></div><figcaption>My screenshot of the second error.</figcaption></figure>
+</div>
+
+<div class="fix">
+<h3>8. Logging in as a developer took me to the client page</h3>
+<dl><dt>Found by</dt><dd><span class="tag me">Me</span></dd>
+<dt>Cause</dt><dd>The AI reproduced it with a test and found two causes. If you're already logged in as a client, the login page quietly sends you back to your client page. And if you use an email that already belongs to a client account, it keeps you as a client without saying so.</dd>
+<dt>Status</dt><dd><span class="tag open">Not fixed yet</span>. Workaround: log out first, then use a developer email. The planned fix is for the login page to explain what's happening instead of silently redirecting.</dd></dl>
+<div class="todo">If you get this fixed before submitting, update the status and add the before/after code.</div>
+</div>
+
+<div class="fix">
+<h3>9. Getting the phone app onto my iPhone</h3>
+<dl><dt>Found by</dt><dd><span class="tag me">Me</span></dd>
+<dt>What happened</dt><dd>First, an older copy of the app's development server was still running (the same mistake as fix 7). Then Expo Go on my iPhone refused to open the project until I signed in to a free Expo account on both my Mac and my phone, a requirement the AI hadn't told me about.</dd>
+<dt>Fix</dt><dd>Stop the old copy; create an Expo account; run <code>npx expo login</code> on the Mac and sign in to Expo Go on the phone.</dd></dl>
+<div class="pair">
+  <figure><div class="shot"><img src="assets/img/err-expo-port.jpg" alt="Terminal: Port 8081 is running this app in another window. Use port 8082 instead?" loading="lazy"></div><figcaption>Terminal: the old copy was still running.</figcaption></figure>
+  <figure><div class="shot"><img src="assets/img/err-expo-login.jpg" alt="Expo Go on iPhone: There was a problem running the requested project. You need to be signed in." loading="lazy"></div><figcaption>iPhone: Expo Go needs a signed-in account.</figcaption></figure>
+</div>
+<div class="todo">Add a photo or screenshot of the app actually running on your iPhone once you've signed in to Expo.</div>
+</div>
+
+<h2>How the AI checked its own work</h2>
+<div class="table-wrap"><table>
+<tr><th>Check</th><th>What it covers</th><th>Result</th></tr>
+<tr><td>19 unit tests</td><td>The task rules (hire, accept, decline, submit, approve, cancel), fees and recommendation ranking</td><td>All pass</td></tr>
+<tr><td>21 API checks</td><td>Sign-in, posting, candidates, hiring, declining with refund, re-hiring, approving, reviews, privacy</td><td>All pass</td></tr>
+<tr><td>Website click-through test</td><td>A real browser posts a brief, hires, accepts, submits, approves and reviews as two users</td><td>Passes</td></tr>
+<tr><td>Phone-size app click-through test</td><td>The same flow in the app's web version at iPhone size</td><td>Passes (after fixes 3 and 4)</td></tr>
+<tr><td>App build for iPhone, Android and web</td><td>Confirms the app compiles for each platform</td><td>Builds</td></tr>
+</table></div>
+<p class="small">Limit: all of these ran in the AI's cloud workspace, not on a real phone. Fixes 6 to 9 show why that matters.</p>
+
+<div class="pager"><a href="who.html">← 1 · Who it's for</a><a href="market.html">3 · Would they pay? →</a></div>
+</main>
+<footer>Deskhand build portfolio · <span class="todo-inline">[YOUR NAME]</span> · December 2026</footer>
+</body>
+</html>

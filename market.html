@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 · Would they pay? · Deskhand build portfolio</title>
+<meta name="description" content="How I built Deskhand, a TaskRabbit-style marketplace for small coding tasks, with AI: who it's for, who did what, whether anyone would pay, and what I'd change.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="index.html"><span class="logo">&gt;_</span>Deskhand build portfolio</a>
+<nav aria-label="Sections"><ul><li><a href="index.html">Overview</a></li><li><a href="who.html">1 · Who it's for</a></li><li><a href="building.html">2 · Building it</a></li><li><a href="market.html" aria-current="page">3 · Would they pay?</a></li><li><a href="reflection.html">4 · Doing it differently</a></li></ul></nav>
+</div></header>
+<main>
+
+<p class="eyebrow">Question 3</p>
+<h1>Would someone pay for it, and how would they find it?</h1>
+<p class="lead">People already pay for the same model in other fields, and for developer help in other forms. Nobody I found combines the two in this way. I have not yet tested whether real customers would pay for Deskhand specifically.</p>
+
+<h2>Evidence that people pay for this model</h2>
+<div class="table-wrap"><table>
+<tr><th>Business</th><th>What it shows</th></tr>
+<tr><td><a href="https://www.taskrabbit.com/how-it-works">TaskRabbit</a></td><td>The same flow for household jobs: describe the task, compare Taskers by hourly rate, skills and reviews, book one. Deskhand is this, for code.</td></tr>
+<tr><td><a href="https://support.codementor.io/en/articles/4218305">Codementor</a></td><td>People pay developers for on-demand help: live sessions, freelance jobs and code reviews. Geared to mentoring and live help rather than delivered work.</td></tr>
+<tr><td><a href="https://help.malt.com/hc/en-150/articles/29580249118354-How-to-post-a-project-on-Malt">Malt</a></td><td>Describe a project and instantly see matching freelancers with their day rate and skills: close to the "recommended plus others" screen, but for longer projects.</td></tr>
+</table></div>
+<p class="prose"><strong>The gap:</strong> none of them pairs small, fixed-scope coding tasks with an explained top recommendation and payment released only when the code is approved.</p>
+
+<h2>How it would make money</h2>
+<div class="prose">
+<p>The price of a task is the developer's hourly rate times the estimated hours. Deskhand adds a 10% fee for the client and takes 10% from the developer. On a 3-hour task with a $90/hour developer:</p>
+</div>
+<div class="grid">
+  <div class="card"><div class="stat">$297</div><p class="small">the client pays ($270 + $27 fee)</p></div>
+  <div class="card"><div class="stat">$243</div><p class="small">the developer receives ($270 − $27)</p></div>
+  <div class="card"><div class="stat">$54</div><p class="small">Deskhand keeps (20%), before roughly 3% card fees</p></div>
+</div>
+<p class="prose">The open question is whether a 20% total cut puts off good developers. TaskRabbit instead lets workers keep their full rate and charges only the client. Later revenue could come from a team plan with lower fees and shared billing, and a rush fee for delivery within 4 hours.</p>
+
+<h2>How people would find it</h2>
+<div class="pair">
+  <div class="card"><h3>Developers (first)</h3><ul class="small">
+    <li>Hand-pick 30 to 50 developers from personal networks, open-source contributors and local meetups, in one or two technologies.</li>
+    <li>Pay each for a trial task, so their skill badges mean something from day one.</li></ul></div>
+  <div class="card"><h3>Clients (second)</h3><ul class="small">
+    <li>Startup accelerators and founder communities.</li>
+    <li>No-code and AI-builder communities, whose apps often hit a wall that needs a real developer.</li>
+    <li>Indie hacker forums.</li>
+    <li>One page per common problem ("fix my deploy", "Stripe charges twice"), each with a price and a "post this task" button.</li>
+    <li>Repeat business: a one-click "hire again" after every approved task.</li></ul></div>
+</div>
+<p class="small">Developers come first because an empty list of developers loses clients on their very first task.</p>
+
+<h2>Who I showed it to and what they said</h2>
+<div class="todo">Show the app to at least 3 to 5 people (ideally one or two who'd hire a developer and one or two developers) and fill in the table. Keep their real words, including negative ones.</div>
+<div class="table-wrap"><table>
+<tr><th>Who (role, no full name needed)</th><th>What I showed them</th><th>What they said</th><th>Would they pay or sign up?</th></tr>
+<tr><td>[e.g. friend who runs a small online shop]</td><td>[e.g. the app on my phone: post a task and choose a developer]</td><td>["..."]</td><td>[yes / no / maybe, and why]</td></tr>
+<tr><td>[e.g. a developer / CS student]</td><td>[e.g. the developer side: profile, offers]</td><td>["..."]</td><td>[...]</td></tr>
+<tr><td>[...]</td><td>[...]</td><td>[...]</td><td>[...]</td></tr>
+</table></div>
+<div class="callout"><strong>Questions to ask them</strong> (quick to do, and better evidence than guessing):
+<ol class="small" style="margin:8px 0 0">
+<li>When did you last need a small coding job done, or do one for someone? What did you do?</li>
+<li>Looking at this screen, who would you hire and why?</li>
+<li>What would you expect to pay? Does 10% on each side feel fair? (Ask developers too.)</li>
+<li>What would stop you using it?</li>
+</ol></div>
+
+<div class="pager"><a href="building.html">← 2 · Building it</a><a href="reflection.html">4 · Doing it differently →</a></div>
+</main>
+<footer>Deskhand build portfolio · <span class="todo-inline">[YOUR NAME]</span> · December 2026</footer>
+</body>
+</html>

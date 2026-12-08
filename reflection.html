@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 · Doing it differently · Deskhand build portfolio</title>
+<meta name="description" content="How I built Deskhand, a TaskRabbit-style marketplace for small coding tasks, with AI: who it's for, who did what, whether anyone would pay, and what I'd change.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="brand" href="index.html"><span class="logo">&gt;_</span>Deskhand build portfolio</a>
+<nav aria-label="Sections"><ul><li><a href="index.html">Overview</a></li><li><a href="who.html">1 · Who it's for</a></li><li><a href="building.html">2 · Building it</a></li><li><a href="market.html">3 · Would they pay?</a></li><li><a href="reflection.html" aria-current="page">4 · Doing it differently</a></li></ul></nav>
+</div></header>
+<main>
+
+<p class="eyebrow">Question 4</p>
+<h1>What I would do differently</h1>
+<p class="lead">The AI produced a lot, quickly. Most of what I'd change is about how I directed it and when I checked its work.</p>
+
+<div class="todo">These points are drafted from what actually happened in the build record. Rewrite them in your own words, and cut or add anything; the reflection should be yours.</div>
+
+<h3>1. Decide who it's for before saying "do all"</h3>
+<p class="prose">My first prompt was vague, and when I said "do all please" the AI filled the gaps itself: the niche, the name, the fees. I had to stop it with "no" and redirect. Next time I'd write a short brief first: who the user is, the problem, the main flow, and what I've already decided.</p>
+
+<h3>2. Get the core flow right on paper before building</h3>
+<p class="prose">I changed how the product works (from developers claiming jobs to clients choosing from a recommendation) only after a full working version existed. That meant rebuilding the database, rules, website and app. The clickable prototype was the cheap place to make that change, and it still shows the old flow. Next time I'd test the prototype with a few people first, then build.</p>
+
+<h3>3. Run it on my own machine much earlier</h3>
+<p class="prose">Every automated test passed, but they ran in the AI's cloud workspace. When I ran it on my Mac and iPhone three weeks in, I hit four problems straight away: a development-mode error, two copies running at once, a login bug, and Expo needing an account. Next time I'd run it myself after the first session.</p>
+
+<h3>4. Make the AI explain decisions it made for its own reasons</h3>
+<p class="prose">The AI swapped the database library because of a limit in its own workspace, not because of anything I needed. It worked out fine, and it did tell me, but I accepted it without asking about the trade-off. Next time I'd ask "why?" for any change I didn't ask for.</p>
+
+<h3>5. Understand the code I'm responsible for</h3>
+<p class="prose">About 4,400 lines were generated and I didn't write any of them. I exported the code to read through, but I couldn't yet explain every part. Next time I'd build one small feature myself (for example the fix for the login bug in fix 8) with the AI explaining rather than writing.</p>
+
+<h3>6. Talk to real users sooner</h3>
+<p class="prose">The recommendation scoring, the fees and the developer-first launch plan are all untested assumptions. A few short conversations with founders and developers would tell me more than another feature would.</p>
+
+<h2>What I'd keep</h2>
+<ul class="prose">
+<li>Asking the AI to research what already exists before building. It showed my idea was "TaskRabbit for code", which is clearer than how I first described it.</li>
+<li>Sending screenshots of errors rather than describing them; each one got a specific diagnosis.</li>
+<li>Having the AI write tests. They caught three real bugs before I saw them, and once showed that the test, not the app, was wrong.</li>
+</ul>
+
+<h2>What's still not done</h2>
+<div class="table-wrap"><table>
+<tr><th>Gap</th><th>Why it matters</th></tr>
+<tr><td>Payments are simulated</td><td>No real money moves yet; it needs Stripe Connect.</td></tr>
+<tr><td>Demo login (email only, no password)</td><td>Anyone can log in as anyone; it needs proper sign-in before real users.</td></tr>
+<tr><td>Login bug from fix 8</td><td>Confusing for anyone who's both a client and a developer.</td></tr>
+<tr><td>No real users or feedback yet</td><td>The biggest unknown (question 3).</td></tr>
+<tr><td>Prototype shows the old flow</td><td>Out of date since the redesign.</td></tr>
+</table></div>
+
+<div class="pager"><a href="market.html">← 3 · Would they pay?</a><span></span></div>
+</main>
+<footer>Deskhand build portfolio · <span class="todo-inline">[YOUR NAME]</span> · December 2026</footer>
+</body>
+</html>
